@@ -1,0 +1,399 @@
+:root {
+  --newsprint: #f3ead8;
+  --newsprint-alt: #eadec6;
+  --paper-light: #fbf6ec;
+  --ink: #1e1916;
+  --ink-muted: #52453c;
+  --tape-gold: #e7c66b;
+  --tape-cream: #efe3be;
+  --stamp-red: #8f2d24;
+  --line: #261f1a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--newsprint);
+  /* ลายจุดหมึกจางๆ ฟีลกระดาษหนังสือพิมพ์เก่า */
+  background-image: radial-gradient(rgba(38, 31, 26, 0.11) 0.75px, transparent 0.75px);
+  background-size: 12px 12px;
+  color: var(--ink);
+  font-family: "Sarabun", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* หัวหนังสือพิมพ์และเมนู */
+.news-header {
+  background-color: var(--paper-light);
+  border-bottom: 3px double var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.mast-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(38, 31, 26, 0.25);
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.brand-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+  border-bottom-color: var(--stamp-red);
+  color: var(--stamp-red);
+}
+
+@media (min-width: 768px) {
+  .header-main {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* แถบเทปแปะมุม */
+.tape-label,
+.tape-corner {
+  display: inline-block;
+  background-color: var(--tape-gold);
+  color: var(--ink);
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border: 1px solid rgba(38, 31, 26, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transform: rotate(-1.5deg);
+}
+
+.tape-corner {
+  background-color: var(--tape-cream);
+  margin-bottom: 10px;
+}
+
+/* ส่วนพาดหัวข่าว + ม้วนเทป */
+.hero-news {
+  padding: 40px 0;
+  border-bottom: 2px solid var(--line);
+  background:
+    linear-gradient(rgba(243, 234, 216, 0.62), rgba(243, 234, 216, 0.68)),
+    url("../image/banner.png") center / cover no-repeat;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
+.lead-story {
+  background-color: var(--paper-light);
+  border: 1.5px solid var(--line);
+  padding: 24px 20px;
+}
+
+.lead-story h1 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(1.85rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.lead-copy {
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+  max-width: 58ch;
+}
+
+.btn-news {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  background-color: var(--ink);
+  color: var(--paper-light);
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid var(--ink);
+}
+
+.btn-news:hover {
+  background-color: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+/* กล่องม้วนเทปคาสเซ็ต */
+.cassette-card {
+  position: relative;
+  background-color: var(--paper-light);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.tape-strip {
+  width: 96px;
+  height: 20px;
+  background-color: var(--tape-gold);
+  opacity: 0.9;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.5deg);
+  border: 1px solid rgba(38, 31, 26, 0.25);
+}
+
+.cassette-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.cassette-window {
+  margin: 16px 0;
+  padding: 18px 14px;
+  background-color: var(--newsprint-alt);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.reel {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--paper-light);
+  border: 3px solid var(--line);
+  position: relative;
+}
+
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+}
+
+.tape-bridge {
+  flex: 1;
+  height: 6px;
+  background-color: #3d281e;
+}
+
+.cassette-caption {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+/* ส่วนเนื้อหาคอลัมน์ */
+.section {
+  padding: 52px 0;
+}
+
+.menu-section {
+  background-color: var(--newsprint-alt);
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+
+.section-banner {
+  margin-bottom: 26px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.kicker {
+  display: inline-block;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--stamp-red);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.section-banner h2 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+  line-height: 1.25;
+}
+
+.section-lead {
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.story-grid,
+.menu-grid,
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.paper-box {
+  background-color: var(--paper-light);
+  border: 1.5px solid var(--line);
+  padding: 20px;
+}
+
+.paper-box h3 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.paper-box p {
+  color: var(--ink-muted);
+}
+
+/* การ์ดเมนูแบบเศษข่าวตัดแปะ */
+.clipping-card {
+  background-color: var(--paper-light);
+  border: 1.5px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clipping-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.clipping-head h3 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.15rem;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--stamp-red);
+  white-space: nowrap;
+}
+
+.clipping-body p {
+  color: var(--ink-muted);
+}
+
+.classified-intro h2 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  margin-bottom: 8px;
+}
+
+.classified-intro p {
+  color: var(--ink-muted);
+}
+
+.place-box p + p {
+  margin-top: 8px;
+}
+
+.news-footer {
+  background-color: var(--ink);
+  color: var(--paper-light);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
